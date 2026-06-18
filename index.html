@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justice Rebrovich — EE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS (Space Tech / Aerospace palette) ─── */
+    :root {
+      --bg:          #0B0B10;
+      --bg-card:     #111827;
+      --bg-surface:  #1a2035;
+      --border:      #1E293B;
+      --border-hover:#334155;
+      --blue:        #3B82F6;
+      --blue-dim:    #2563EB;
+      --blue-glow:   rgba(59,130,246,0.15);
+      --text:        #F8FAFC;
+      --muted:       #94A3B8;
+      --muted2:      #64748B;
+      --tag-bg:      rgba(59,130,246,0.1);
+      --tag-text:    #93C5FD;
+      --font-head:   'Space Grotesk', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --font-mono:   'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── GRID BACKGROUND ─── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    * { position: relative; z-index: 1; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,11,16,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem clamp(1.5rem, 5vw, 3rem) 6rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--blue);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(59,130,246,0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      background: rgba(59,130,246,0.06);
+    }
+    .hero-eyebrow-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-name {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+    }
+    .hero-title .accent { color: var(--blue); font-weight: 500; }
+
+    .hero-desc {
+      max-width: 580px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-stat-value {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border: 1px solid var(--blue);
+      box-shadow: 0 0 20px rgba(59,130,246,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--blue-dim);
+      box-shadow: 0 0 28px rgba(59,130,246,0.4);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* ─── SECTION LAYOUT ─── */
+    section {
+      padding: 6rem clamp(1.5rem, 5vw, 3rem);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-header { margin-bottom: 3rem; }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+
+    .about-facts { display: flex; flex-direction: column; gap: 0.75rem; }
+    .fact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .fact-card:hover { border-color: var(--border-hover); }
+    .fact-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.15rem;
+    }
+    .fact-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px var(--blue-glow), inset 0 0 60px rgba(59,130,246,0.03);
+    }
+    .project-card.wide { grid-template-columns: 1fr; }
+
+    .project-visual {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card.wide .project-visual {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      min-height: 180px;
+    }
+    .project-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .project-visual-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--muted2);
+    }
+    .project-visual-placeholder svg { opacity: 0.2; }
+    .project-visual-placeholder span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* circuit decoration in empty visual */
+    .circuit-deco {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(var(--blue) 1px, transparent 1px),
+        linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .project-body {
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+    .project-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      background: rgba(59,130,246,0.12);
+      color: var(--tag-text);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(59,130,246,0.2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .project-name {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    /* inline stats for featured project */
+    .project-stats {
+      display: flex;
+      gap: 1.75rem;
+      padding: 0.9rem 1rem;
+      background: rgba(59,130,246,0.05);
+      border: 1px solid rgba(59,130,246,0.1);
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+    }
+    .pstat-val {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .pstat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid rgba(59,130,246,0.12);
+      letter-spacing: 0.03em;
+    }
+
+    .project-links { display: flex; gap: 1rem; }
+    .plink {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: opacity 0.2s;
+    }
+    .plink:hover { opacity: 0.7; }
+    .plink-muted { color: var(--muted); }
+    .plink-muted:hover { color: var(--text); opacity: 1; }
+
+    /* ─── PUBLICATIONS ─── */
+    .pub-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .pub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pub-card:hover { border-color: var(--border-hover); transform: translateX(4px); }
+    .pub-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--blue);
+      opacity: 0.5;
+      flex-shrink: 0;
+      letter-spacing: 0.05em;
+    }
+    .pub-content { flex: 1; }
+    .pub-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+    }
+    .pub-venue {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted2);
+      letter-spacing: 0.04em;
+    }
+    .pub-arrow {
+      color: var(--muted2);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .pub-card:hover .pub-arrow { transform: translateX(3px); }
+
+    /* ─── EXPERIENCE ─── */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 2rem;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-role {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-weight: 500;
+      margin: 0.2rem 0 0.6rem;
+    }
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted2);
+      white-space: nowrap;
+      text-align: right;
+      padding-top: 3px;
+      letter-spacing: 0.04em;
+    }
+    .exp-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+      grid-column: 1;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      transition: border-color 0.2s;
+    }
+    .skill-group:hover { border-color: var(--border-hover); }
+    .skill-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.85rem;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .skill-pill {
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .skill-pill:hover {
+      background: rgba(59,130,246,0.08);
+      color: var(--text);
+      border-color: rgba(59,130,246,0.2);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 6rem clamp(1.5rem, 5vw, 3rem);
+    }
+    .contact-inner { max-width: 480px; margin: 0 auto; }
+    .contact-email {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      display: block;
+      margin-bottom: 2rem;
+    }
+    .contact-email:hover { text-decoration: underline; }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .clink {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .clink:hover { color: var(--text); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted2);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { border-right: none; border-bottom: 1px solid var(--border); }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+    @media (max-width: 500px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <span class="nav-logo-dot"></span>
+    Justice Rebrovich
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Papers</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div id="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Electrical Engineering · Chip Design
+    </div>
+    <h1 class="hero-name">Justice<br>Rebrovich</h1>
+    <p class="hero-title">
+      EE Senior &amp; Incoming Co-Op at <span class="accent">Entegris</span>
+    </p>
+    <p class="hero-desc">
+      I design hardware from the transistor up — CMOS layouts, FPGA-based embedded systems,
+      and custom PCBs. Three published IEEE papers. Building toward chip design in
+      semiconductor materials and process engineering.
+    </p>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">3.7</div>
+        <div class="hero-stat-label">Major GPA</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">3</div>
+        <div class="hero-stat-label">IEEE Papers</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">4+</div>
+        <div class="hero-stat-label">Internships</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">2µm</div>
+        <div class="hero-stat-label">CMOS Tech Node</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="https://github.com/justicerebrovich" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/justice-rebrovich" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="mailto:justicerebrovich30@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-header">
+    <p class="section-eyebrow">// background</p>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a senior EE student at the University of North Dakota (<strong>Major GPA 3.7</strong>) heading into a semiconductor materials and process engineering co-op at <strong>Entegris</strong> in Bloomington, MN. My focus is digital hardware — FPGA design, CMOS VLSI, and embedded systems.</p>
+      <p>I've published <strong>three IEEE papers</strong> from a single pacemaker project: one on the Verilog implementation, one on the custom PCB design, and one on the control systems analysis. I built everything from FSM logic in SystemVerilog down to transistor-level CMOS layout in L-Edit.</p>
+      <p>Three summers at U.S. Steel gave me real-world exposure to <strong>high-voltage systems (230–23kV)</strong> and industrial electrical infrastructure. I also TA circuits, signals, and electronics at UND, which keeps me sharp on fundamentals.</p>
+    </div>
+    <div class="about-facts">
+      <div class="fact-card">
+        <div class="fact-icon">🎓</div>
+        <div>
+          <div class="fact-label">University</div>
+          <div class="fact-value">University of North Dakota</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">📅</div>
+        <div>
+          <div class="fact-label">Graduation</div>
+          <div class="fact-value">May 2027 · BS Electrical Engineering</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">🏭</div>
+        <div>
+          <div class="fact-label">Upcoming Co-Op</div>
+          <div class="fact-value">Entegris · Semiconductor Materials & Process</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">⚡</div>
+        <div>
+          <div class="fact-label">Focus</div>
+          <div class="fact-value">VLSI · FPGA · Embedded Systems · PCB</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">📄</div>
+        <div>
+          <div class="fact-label">Research</div>
+          <div class="fact-value">3 Published IEEE Papers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-header">
+    <p class="section-eyebrow">// work</p>
+    <h2 class="section-title">Projects</h2>
+  </div>
+
+  <div class="projects-stack">
+
+    <!-- Pacemaker: FEATURED -->
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="circuit-deco"></div>
+        <!-- Swap this placeholder with: <img src="images/pacemaker-waveform.png" alt="Pacemaker output waveforms"> -->
+        <div class="project-visual-placeholder">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M5 10l2-3 2 5 2-7 2 4 2-2"/></svg>
+          <span>Add waveform screenshot</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-category">FPGA · Embedded Systems</span>
+          <span class="project-badge">IEEE Published</span>
+        </div>
+        <h3 class="project-name">Digital Adaptive Threshold Pacemaker</h3>
+        <p class="project-desc">
+          Full-stack FPGA-based digital pacemaker in SystemVerilog on a Nexys A7-100T.
+          Dual-chamber (atrial/ventricular) pacing with a deterministic FSM and adaptive
+          LIF neuron-based sensing threshold for real-time cardiac modeling. Extended to
+          a custom KiCad PCB with analog front-end — three IEEE papers published.
+        </p>
+        <div class="project-stats">
+          <div>
+            <div class="pstat-val">100 MHz</div>
+            <div class="pstat-label">Clock / 10 ns res</div>
+          </div>
+          <div>
+            <div class="pstat-val">~70 BPM</div>
+            <div class="pstat-label">Pacing output</div>
+          </div>
+          <div>
+            <div class="pstat-val">3×</div>
+            <div class="pstat-label">IEEE Papers</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">SystemVerilog</span>
+          <span class="tag">Nexys A7</span>
+          <span class="tag">Vivado</span>
+          <span class="tag">LIF Neuron FSM</span>
+          <span class="tag">Dual-Chamber</span>
+          <span class="tag">KiCad PCB</span>
+        </div>
+        <div class="project-links">
+          <a class="plink" href="#publications">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            View Papers
+          </a>
+          <a class="plink plink-muted" href="https://github.com/justicerebrovich" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Source Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PCB -->
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="circuit-deco"></div>
+        <!-- Swap: <img src="images/pcb-layout.png" alt="KiCad PCB layout"> -->
+        <div class="project-visual-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/><path d="M8 9.5v5M16 9.5v5M9.5 8h5M9.5 16h5"/></svg>
+          <span>Add PCB layout image</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-category">PCB Design · Hardware</span>
+          <span class="project-badge">Fabricated</span>
+        </div>
+        <h3 class="project-name">Custom Pacemaker Interface PCB</h3>
+        <p class="project-desc">
+          2-layer PMOD-compatible PCB designed and fabricated in KiCad. Interfaces with the
+          Nexys A7 FPGA via a 12-pin connector. LED drive circuits with 470Ω current limiting,
+          2N3904 NPN transistor switch for buzzer control (GPIO can't source 30+ mA directly),
+          and full Gerber output for fabrication.
+        </p>
+        <div class="project-tags">
+          <span class="tag">KiCad</span>
+          <span class="tag">2-Layer PCB</span>
+          <span class="tag">PMOD Interface</span>
+          <span class="tag">2N3904</span>
+          <span class="tag">Gerber</span>
+          <span class="tag">GPIO Drive</span>
+        </div>
+        <div class="project-links">
+          <a class="plink plink-muted" href="https://github.com/justicerebrovich" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            KiCad Files
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-bit ALU -->
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="circuit-deco"></div>
+        <!-- Swap: <img src="images/alu-layout.png" alt="L-Edit CMOS transistor layout"> -->
+        <div class="project-visual-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.2"><rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="6" y="14" width="3" height="4" rx="0.5"/><rect x="10.5" y="14" width="3" height="4" rx="0.5"/><rect x="15" y="14" width="3" height="4" rx="0.5"/></svg>
+          <span>Add L-Edit layout screenshot</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-category">CMOS VLSI · Transistor-Level</span>
+          <span class="project-badge">DRC Clean</span>
+        </div>
+        <h3 class="project-name">8-Bit ALU — 2µm CMOS VLSI Design</h3>
+        <p class="project-desc">
+          Transistor-level 1-bit ALU (cascaded to 8-bit) in L-Edit using 2µm CMOS lambda-based
+          design rules. Supports AND, OR, XOR, and ADD via cascaded 2:1 MUX stages. Zero DRC
+          errors across all cells (INV, NAND3, NOR2, XOR, Full Adder, MUX). Parasitic extraction
+          revealed a <strong>42.6% delay overhead</strong> on the ADD critical path — 5.54 ns extracted
+          vs 3.89 ns ideal.
+        </p>
+        <div class="project-tags">
+          <span class="tag">L-Edit</span>
+          <span class="tag">LTSpice</span>
+          <span class="tag">2µm CMOS</span>
+          <span class="tag">Parasitic Extraction</span>
+          <span class="tag">Full Adder</span>
+          <span class="tag">DRC</span>
+        </div>
+        <div class="project-links">
+          <a class="plink plink-muted" href="https://github.com/justicerebrovich" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Netlist + Report
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-progress -->
+    <div class="project-card" style="border-style: dashed; opacity: 0.55;">
+      <div class="project-visual" style="min-height:140px;">
+        <div class="circuit-deco"></div>
+        <div class="project-visual-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>In Progress</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-category">RTL · Computer Architecture</span>
+          <span class="project-badge">Coming Soon</span>
+        </div>
+        <h3 class="project-name">RISC-V Core with L1 Data Cache</h3>
+        <p class="project-desc">Pipelined RV32I processor in SystemVerilog with a set-associative L1 data cache. Miss handling, write policies, and synthesis on Vivado targeting timing closure.</p>
+        <div class="project-tags">
+          <span class="tag">SystemVerilog</span>
+          <span class="tag">RISC-V</span>
+          <span class="tag">Cache</span>
+          <span class="tag">Vivado</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PUBLICATIONS ─── -->
+<section id="publications">
+  <div class="section-header">
+    <p class="section-eyebrow">// research</p>
+    <h2 class="section-title">Published Papers</h2>
+  </div>
+  <div class="pub-list">
+    <div class="pub-card">
+      <div class="pub-num">01</div>
+      <div class="pub-content">
+        <div class="pub-title">Verilog Synthesis and Embedded Implementation of an FPGA-Based Digital Pacemaker</div>
+        <div class="pub-venue">IEEE · Justice Rebrovich</div>
+      </div>
+      <svg class="pub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+    <div class="pub-card">
+      <div class="pub-num">02</div>
+      <div class="pub-content">
+        <div class="pub-title">PCB Design and Hardware Integration of an FPGA-Based Digital Pacemaker</div>
+        <div class="pub-venue">IEEE · Justice Rebrovich</div>
+      </div>
+      <svg class="pub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+    <div class="pub-card">
+      <div class="pub-num">03</div>
+      <div class="pub-content">
+        <div class="pub-title">Control Systems Analysis of an FPGA-Based Digital Pacemaker</div>
+        <div class="pub-venue">IEEE · Justice Rebrovich</div>
+      </div>
+      <svg class="pub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="section-header">
+    <p class="section-eyebrow">// career</p>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Semiconductor Materials &amp; Process Engineering Co-Op</div>
+        <div class="exp-company">Entegris — Bloomington, MN</div>
+        <div class="exp-desc">Embedded within Kevin Dufour's engineering team, supporting semiconductor materials and process equipment development for advanced chip manufacturing.</div>
+      </div>
+      <div class="exp-date">Fall 2026</div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Electrical Engineering Intern</div>
+        <div class="exp-company">United States Steel Corporation — Mountain Iron, MN</div>
+        <div class="exp-desc">Continued high-voltage electrical engineering in heavy industrial mining, building on prior substation infrastructure experience.</div>
+      </div>
+      <div class="exp-date">Summer 2026</div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Electrical Engineering Intern</div>
+        <div class="exp-company">United States Steel Corporation — Mountain Iron, MN</div>
+        <div class="exp-desc">Led the 23kV mobile substations project — resolved a multi-decade open issue. Developed AutoCAD Electrical one-line documentation, managed vendor quoting, and executed substation modifications.</div>
+      </div>
+      <div class="exp-date">Summer 2025</div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Electrical Engineering Intern</div>
+        <div class="exp-company">United States Steel Corporation — Mountain Iron, MN</div>
+        <div class="exp-desc">Gained exposure to high-voltage systems (230–23kV) and heavy electrical mining equipment alongside electrical, mechanical, and mine engineers.</div>
+      </div>
+      <div class="exp-date">Summer 2024</div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Production &amp; Design Engineer Intern</div>
+        <div class="exp-company">L&amp;M Radiator (Wabtec Corporation) — Hibbing, MN</div>
+        <div class="exp-desc">Supported automation initiative via robot arm enclosure design and ROI analysis for laser and automatic storage systems.</div>
+      </div>
+      <div class="exp-date">2022 – 2023</div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Course Grader &amp; Lab TA</div>
+        <div class="exp-company">University of North Dakota — Grand Forks, ND</div>
+        <div class="exp-desc">Electronics 1 (Spring 2026), Signals &amp; Systems (Fall 2025 &amp; Spring 2026), Circuits 1 (Spring 2025).</div>
+      </div>
+      <div class="exp-date">2025 – 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-header">
+    <p class="section-eyebrow">// toolbox</p>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">HDL &amp; Digital Design</div>
+      <div class="skill-pills">
+        <span class="skill-pill">SystemVerilog</span>
+        <span class="skill-pill">Verilog</span>
+        <span class="skill-pill">RTL Design</span>
+        <span class="skill-pill">FSM</span>
+        <span class="skill-pill">FPGA</span>
+        <span class="skill-pill">Synthesis</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CMOS VLSI</div>
+      <div class="skill-pills">
+        <span class="skill-pill">L-Edit</span>
+        <span class="skill-pill">LTSpice</span>
+        <span class="skill-pill">CMOS Layout</span>
+        <span class="skill-pill">DRC</span>
+        <span class="skill-pill">Parasitic Extraction</span>
+        <span class="skill-pill">2µm Technology</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">EDA Tools</div>
+      <div class="skill-pills">
+        <span class="skill-pill">AMD Vivado</span>
+        <span class="skill-pill">KiCad</span>
+        <span class="skill-pill">MULTISIM</span>
+        <span class="skill-pill">PSIM</span>
+        <span class="skill-pill">Arduino IDE</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Programming</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Python 3</span>
+        <span class="skill-pill">C++</span>
+        <span class="skill-pill">MATLAB</span>
+        <span class="skill-pill">Simulink</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CAD</div>
+      <div class="skill-pills">
+        <span class="skill-pill">AutoCAD Electrical</span>
+        <span class="skill-pill">SOLIDWORKS</span>
+        <span class="skill-pill">Fusion 360</span>
+        <span class="skill-pill">PCB Design</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI &amp; Dev Workflows</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Claude Code</span>
+        <span class="skill-pill">OpenAI Codex</span>
+        <span class="skill-pill">LLM-Accelerated HDL</span>
+        <span class="skill-pill">Prompt Engineering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" style="border-top:1px solid var(--border); text-align:center;">
+  <div class="contact-inner">
+    <p class="section-eyebrow" style="justify-content:center; display:flex;">// get in touch</p>
+    <h2 class="section-title" style="margin-bottom:1rem;">Let's Connect</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:2rem; line-height:1.7;">
+      Open to chip design roles, research collaborations, and internship conversations.
+    </p>
+    <a class="contact-email" href="mailto:justicerebrovich30@gmail.com">
+      justicerebrovich30@gmail.com
+    </a>
+    <div class="contact-links">
+      <a class="clink" href="https://www.linkedin.com/in/justice-rebrovich" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a class="clink" href="https://github.com/justicerebrovich" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <span class="clink">📍 Grand Forks, ND</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  justicerebrovich.github.io · Built with HTML/CSS · Space Grotesk + DM Sans
+</footer>
+
+</body>
+</html>
